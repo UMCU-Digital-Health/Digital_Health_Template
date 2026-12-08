@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
+### Added
+- Added `AGENTS.md` with instructions for AI coding agents
+- Added `config/` folder and `.env.example`
+- Added `ty` type checker to the lint dependency group
+- Added CLI entrypoint (`main.py`) via `[project.scripts]`
+- Added `github_org` and `repo_name` cookiecutter variables
+- Added unit test, linting, Python version and uv badges to the project README
+
+### Changed
+- Moved the app placeholder from `run/app.py` to `src/<package_name>/app.py` and updated the deployment entrypoint
+- Rewrote the project README with an overview of applications, project structure, development checks and deployment
+- `deploy.sh` runs `rsconnect` through `uv run`, so the virtual environment does not need to be activated
+
+### Fixed
+- `deploy.sh` can be sourced from both bash and zsh, and no longer closes the terminal when an environment variable is missing
+- Code blocks in the README use plain language tags (e.g. `bash` instead of `{bash}`), so GitHub highlights them
+
 ## [1.0.9] - 2026-07-22
 
 ### Changed

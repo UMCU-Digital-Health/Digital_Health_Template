@@ -1,13 +1,14 @@
 for VAR in API_KEY APP_ID APP_NAME
 do
-    if [[ -z ${!VAR+x} ]]; then
+    # eval instead of ${!VAR} because this script is sourced from bash and zsh
+    if eval "[ -z \"\${$VAR:-}\" ]"; then
         echo "env variable" $VAR "missing"
-        exit 1
+        return 1
     fi
 done
 
-rsconnect deploy dash \
-    --entrypoint run.app:app \
+uv run rsconnect deploy dash \
+    --entrypoint {{cookiecutter.package_name}}.app:app \
     --server https://rsc.ds.umcutrecht.nl/ \
     --api-key $API_KEY \
     --app-id $APP_ID \
