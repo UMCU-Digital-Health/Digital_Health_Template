@@ -1,7 +1,7 @@
 for VAR in API_KEY APP_ID APP_NAME
 do
     # eval instead of ${!VAR} because this script is sourced from bash and zsh
-    if eval "[ -z \"\${$VAR+x}\" ]"; then
+    if eval "[ -z \"\${$VAR:-}\" ]"; then
         echo "env variable" $VAR "missing"
         return 1
     fi

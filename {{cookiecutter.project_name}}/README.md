@@ -85,8 +85,10 @@ a module-level `app` object in `src/{{cookiecutter.package_name}}/app.py`; this
 is the entrypoint used for deployment. `deploy.sh` assumes a Dash app, replace
 `dash` by `fastapi` or `flask` when needed.
 
-Deploy with the deployment script, which expects `API_KEY`, `APP_ID` and
-`APP_NAME` in `.env` (see `.env.example`):
+For the first deployment, run `uv run rsconnect deploy dash --entrypoint {{cookiecutter.package_name}}.app:app --server https://rsc.ds.umcutrecht.nl/ --api-key YOUR_API_KEY .`, replacing `YOUR_API_KEY` and the framework as needed. Copy the app's GUID from its Info pane in Posit Connect into `APP_ID` in `.env`.
+
+For subsequent deployments, use the deployment script, which expects `API_KEY`,
+`APP_ID` and `APP_NAME` in `.env` (see `.env.example`):
 
 ```bash
 source .env
