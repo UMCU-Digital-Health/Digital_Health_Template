@@ -17,6 +17,9 @@ classifiers = [
 ]
 dependencies = []
 
+[project.scripts]
+{{cookiecutter.package_name}} = "{{cookiecutter.package_name}}.main:main"
+
 [dependency-groups]
 dev = [
     "ipykernel>=6.29.2",
@@ -25,7 +28,7 @@ dev = [
     "pytest-cov>=5.0.0",
     "rsconnect-python>=1.24.0",
 ]
-lint = ["ruff>=0.7.1"]
+lint = ["ruff>=0.7.1", "ty>=1.1.0"]
 
 [tool.uv]
 default-groups = ["dev", "lint"]

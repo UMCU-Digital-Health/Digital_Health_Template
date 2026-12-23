@@ -10,7 +10,7 @@ A template repository for Digital Health projects.
 
 ## Usage
 To use this cookiecutter install the `cookiecutter` package (`uv tool install cookiecutter`) and run:
-```{bash}
+```bash
 cookiecutter gh:UMCU-Digital-Health/Digital_Health_Template
 ```
 
@@ -28,11 +28,14 @@ Version control is required for all projects. At DH we work with git and GitHub.
 ### Data Version Control
 For data version control we use [DVC](https://dvc.org/doc)
 
+### AI coding agents
+Generated projects contain an `AGENTS.md` with instructions for AI coding agents (coding style, checks, documentation and what is off-limits). Adjust it to your project where needed.
+
 ### Changelog
 Keep a changelog in your root folder (see: CHANGELOG.md). This log is meant for humans and shows which changes were made and when. Our changelog format is based on [Keep a changelog](https://keepachangelog.com/)
 
 ### GitHub actions
-After creating a project with cookiecutter, you can find the linting and unit test GitHub workflows in `.github/workflows/`, which enables standard flake8 linting and unit tests.
+After creating a project with cookiecutter, you can find the linting and unit test GitHub workflows in `.github/workflows/`, which run `ruff` linting and unit tests.
 You still need to set add this workflow to branch protection rules for new repos.
 
 ## Python package
@@ -42,7 +45,7 @@ To prevent having to add the `src/` folder to the system path, it's often easier
 This project template follows the `src/` package structure, where each folder in the `src` folder is a Python package.
 
 To locally install your package use:
-```{bash}
+```bash
 uv sync
 ```
 
@@ -51,13 +54,13 @@ The standard template also contains optional dependencies for testing and develo
 
 If your package is called `my_package` you can import it anywhere by using:
 
-```{python}
+```python
 import my_package
 from my_package.my_module import my_function
 ```
 
 When working with Jupyter notebooks to prevent having to reinstall your local package after every edit, add the following lines at the top of your notebook:
-```{python}
+```python
 %load_ext autoreload
 %autoreload 2
 ```
@@ -89,15 +92,16 @@ See [pyproject.toml]({{cookiecutter.project_name}}/pyproject.toml) for the `ruff
 `ruff` can either be installed by uv or by using the Visual Studio Code extensions.
 
 Code can be formatted, organized and checked using:
-```{bash}
-ruff format src/
-ruff check --select I --fix .  # Only fix the isort errors
-ruff check .
+```bash
+uv run ruff format .
+uv run ruff check --select I --fix .  # Only fix the isort errors
+uv run ruff check .
+uv run ty check  # Type checking
 ```
 This can also be done automatically, see [Editor Settings](#editor-settings). 
 
 ### Docstrings
-We adhere to PEP-8 and PEP-257 with respect to docstrings. 
+We adhere to PEP-8 and PEP-257 with respect to docstrings, using the [NumPy docstring style](https://numpydoc.readthedocs.io/en/latest/format.html).
 This implies a line length of at most 72 characters.
 The following missing docstrings are currently ignored
 * D100 Missing docstring in public module
@@ -109,7 +113,7 @@ from the docstrings.
 
 Generate the documentation as follows
 
-```{bash}
+```bash
 sphinx-build -b html docs docs/_build
 ```
 
@@ -118,7 +122,7 @@ sphinx-build -b html docs docs/_build
 ### VS Code
 To automatically sort imports and run `ruff` formatting on save, first install the [Ruff extension](https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff) in VS Code. Then, add the following lines to your VS Code user settings (`command + shift + p` -> `Preferences: Open user settings (JSON)`):
 
-```{json}
+```json
 "[python]": {
    "editor.defaultFormatter": "charliermarsh.ruff",
    "editor.formatOnSave": true,
@@ -142,8 +146,8 @@ Before you can use the deployment script (see [below](#deployment-script)) you n
 Before the inital deployment you need to get your personal API Key. You API Key van be obtained by going to [Posit Connect](https://rsc.ds.umcutrecht.nl/), login and click on your acount in the top-right corner, then press `API Keys` and create a new API Key (note that you will have to save the API key in a password manager, since Posit Connect will not show your old API Keys). Never store your API Key in git or share it with anyone!
 
 After you've obtained your API key, deploy using the following command:
-```{bash}
-rsconnect deploy dash --entrypoint run.app:app --server https://rsc.ds.umcutrecht.nl/ --api-key <insert-api-key-here> .
+```bash
+uv run rsconnect deploy dash --entrypoint <package_name>.app:app --server https://rsc.ds.umcutrecht.nl/ --api-key <insert-api-key-here> .
 ```
 Replace `dash` by your app or api (`flask`/`fastapi` etc.). 
 
@@ -153,7 +157,7 @@ Store your API Key and APP ID in a `.env` file, so subsequent deployments can be
 ### Deployment script
 To deploy your app or api to Posit Connect after initial deployment you can use the `deploy.sh` script. The script assumes a dash application, in case of fastapi or flask you have to replace `dash` by `fastapi`/`flask` in the deployment script. 
 The script expects three environment variables: `API_KEY`, `APP_ID` and `APP_NAME`. Either use a `.env` file with `python-dotenv` or manually export those variables. When using a `.env` file for your environment variables, use the following commands to deploy your app to Posit Connect:
-```{bash}
+```bash
 source .env
 source deploy.sh
 ```
